@@ -1,0 +1,4 @@
+-r requirements.txt
+# 测试依赖
+pytest==8.4.2
+httpx==0.29.0

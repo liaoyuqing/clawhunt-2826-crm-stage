@@ -1,0 +1,18 @@
+# 空库迁移验证（PostgreSQL 16.16）
+# 命令：
+#   createdb -O crm_app crm_stage_verify
+#   DATABASE_URL=postgresql+psycopg://crm_app:<口令>@localhost:5432/crm_stage_verify alembic upgrade head
+#   alembic current
+#   psql -d crm_stage_verify -c "\dt"
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_opportunity_stage, 建立 CRM 商机主表与阶段流转审计表。
+0001_opportunity_stage (head)
+
+ Schema |             Name              | Type  |  Owner
+--------+-------------------------------+-------+--------
+ public | alembic_version               | table | crm_app
+ public | crm_opportunity               | table | crm_app
+ public | crm_opportunity_stage_history | table | crm_app
+(3 rows)

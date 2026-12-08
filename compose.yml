@@ -1,0 +1,20 @@
+# 仅用于本地/评审复现：数据库端口只绑定回环地址，口令必须由环境变量注入。
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crm_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: crm_stage
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm_app -d crm_stage"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - crm_pgdata:/var/lib/postgresql/data
+
+volumes:
+  crm_pgdata:

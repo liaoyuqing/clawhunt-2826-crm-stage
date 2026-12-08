@@ -1,0 +1,10 @@
+﻿[ OK ] 创建商机: HTTP 201 stage=discovery win=10
+[ OK ] 补齐准入字段: HTTP 200 stage=discovery win=10
+[ OK ] discovery 跳级 proposal: HTTP 200 stage=proposal win=50
+[ OK ] proposal → negotiation（覆盖赢率 80）: HTTP 200 stage=negotiation win=80
+[ OK ] lost 缺少 lost_reason 被拒绝: HTTP 422 stage=None win=None
+[ OK ] negotiation → lost: HTTP 200 stage=lost win=0
+[ OK ] lost 90 天内重开 discovery: HTTP 200 stage=discovery win=10
+[ OK ] 读取流转审计: HTTP 200 items=5
+[ OK ] 审计序列: discovery → proposal → negotiation → lost → discovery
+SMOKE PASS

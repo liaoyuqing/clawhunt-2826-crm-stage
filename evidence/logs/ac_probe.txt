@@ -1,0 +1,68 @@
+﻿### AC2 缺 membership_tier 进入 proposal
+HTTP 422
+{
+  "code": "CRM_STAGE_REQUIREMENT_MISSING",
+  "message": "进入 proposal 前必填项缺失",
+  "details": [
+    "membership_tier"
+  ]
+}
+
+### AC3 进入 negotiation
+HTTP 200
+{
+  "id": "fdde6c54-08ca-4237-9e0c-6297d47a8ca7",
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "site_id": "22222222-2222-2222-2222-222222222222",
+  "name": "示例科技 AC3 取证",
+  "stage": "negotiation",
+  "win_probability": 75,
+  "expected_first_year_amount_fen": 96000000,
+  "membership_tier": "gold",
+  "space_type": "private_office",
+  "seats_needed": null,
+  "area_sqm": 128.5,
+  "expected_close_date": null,
+  "signed_at": null,
+  "lost_reason": null,
+  "closed_at": null,
+  "stage_changed_at": "2026-12-08T21:00:03.011447+08:00",
+  "created_at": "2026-12-08T21:00:02.628351+08:00",
+  "created_by": "system",
+  "updated_at": "2026-12-08T21:00:03.011447+08:00",
+  "deleted_at": null
+}
+
+### AC3 转 lost
+HTTP 200
+{
+  "id": "fdde6c54-08ca-4237-9e0c-6297d47a8ca7",
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "site_id": "22222222-2222-2222-2222-222222222222",
+  "name": "示例科技 AC3 取证",
+  "stage": "lost",
+  "win_probability": 0,
+  "expected_first_year_amount_fen": 96000000,
+  "membership_tier": "gold",
+  "space_type": "private_office",
+  "seats_needed": null,
+  "area_sqm": 128.5,
+  "expected_close_date": null,
+  "signed_at": null,
+  "lost_reason": "预算冻结",
+  "closed_at": "2026-12-08T21:00:03.332868+08:00",
+  "stage_changed_at": "2026-12-08T21:00:03.332868+08:00",
+  "created_at": "2026-12-08T21:00:02.628351+08:00",
+  "created_by": "system",
+  "updated_at": "2026-12-08T21:00:03.332868+08:00",
+  "deleted_at": null
+}
+
+### AC1 非法：lost 后退到 site_visit
+HTTP 409
+{
+  "code": "CRM_STAGE_INVALID_TRANSITION",
+  "message": "lost 只能重开为 discovery",
+  "details": []
+}
+
