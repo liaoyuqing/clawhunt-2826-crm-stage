@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_stage_requirements.py::test_ac2_missing_membership_tier_blocks_proposal PASSED [  7%]
+tests/test_stage_requirements.py::test_ac2_missing_amount_blocks_proposal PASSED [ 14%]
+tests/test_stage_requirements.py::test_ac2_zero_amount_blocks_proposal PASSED [ 21%]
+tests/test_stage_requirements.py::test_ac2_missing_fields_are_all_listed_in_fixed_order PASSED [ 28%]
+tests/test_stage_requirements.py::test_ac2_requirement_failure_does_not_change_stage PASSED [ 35%]
+tests/test_stage_requirements.py::test_negotiation_requires_space_type PASSED [ 42%]
+tests/test_stage_requirements.py::test_hot_desk_requires_positive_seats[None] PASSED [ 50%]
+tests/test_stage_requirements.py::test_hot_desk_requires_positive_seats[0] PASSED [ 57%]
+tests/test_stage_requirements.py::test_hot_desk_with_one_seat_passes PASSED [ 64%]
+tests/test_stage_requirements.py::test_private_office_requires_positive_area[None] PASSED [ 71%]
+tests/test_stage_requirements.py::test_private_office_requires_positive_area[0] PASSED [ 78%]
+tests/test_stage_requirements.py::test_private_office_smallest_area_passes PASSED [ 85%]
+tests/test_stage_requirements.py::test_won_revalidates_negotiation_requirements PASSED [ 92%]
+tests/test_stage_requirements.py::test_clearing_membership_tier_blocks_reentry_to_proposal PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 14 passed, 1 warning in 19.74s ========================

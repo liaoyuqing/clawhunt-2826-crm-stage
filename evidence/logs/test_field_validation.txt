@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/test_field_validation.py::test_create_field_validation[name_too_short-overrides0-422-name] PASSED [  3%]
+tests/test_field_validation.py::test_create_field_validation[name_empty-overrides1-422-name] PASSED [  6%]
+tests/test_field_validation.py::test_create_field_validation[name_too_long-overrides2-422-name] PASSED [ 10%]
+tests/test_field_validation.py::test_create_field_validation[name_max_ok-overrides3-201-None] PASSED [ 13%]
+tests/test_field_validation.py::test_create_field_validation[name_two_chars_ok-overrides4-201-None] PASSED [ 16%]
+tests/test_field_validation.py::test_create_field_validation[amount_negative-overrides5-422-expected_first_year_amount_fen] PASSED [ 20%]
+tests/test_field_validation.py::test_create_field_validation[amount_max_ok-overrides6-201-None] PASSED [ 23%]
+tests/test_field_validation.py::test_create_field_validation[amount_over_max-overrides7-422-expected_first_year_amount_fen] PASSED [ 26%]
+tests/test_field_validation.py::test_create_field_validation[amount_fraction-overrides8-422-expected_first_year_amount_fen] PASSED [ 30%]
+tests/test_field_validation.py::test_create_field_validation[seats_negative-overrides9-422-seats_needed] PASSED [ 33%]
+tests/test_field_validation.py::test_create_field_validation[seats_over_max-overrides10-422-seats_needed] PASSED [ 36%]
+tests/test_field_validation.py::test_create_field_validation[seats_max_ok-overrides11-201-None] PASSED [ 40%]
+tests/test_field_validation.py::test_create_field_validation[area_negative-overrides12-422-area_sqm] PASSED [ 43%]
+tests/test_field_validation.py::test_create_field_validation[area_over_max-overrides13-422-area_sqm] PASSED [ 46%]
+tests/test_field_validation.py::test_create_field_validation[area_three_decimals-overrides14-422-area_sqm] PASSED [ 50%]
+tests/test_field_validation.py::test_create_field_validation[area_max_ok-overrides15-201-None] PASSED [ 53%]
+tests/test_field_validation.py::test_create_field_validation[space_type_unknown-overrides16-422-space_type] PASSED [ 56%]
+tests/test_field_validation.py::test_create_field_validation[close_date_over_two_years-overrides17-422-expected_close_date] PASSED [ 60%]
+tests/test_field_validation.py::test_create_field_validation[close_date_two_years_ok-overrides18-201-None] PASSED [ 63%]
+tests/test_field_validation.py::test_create_field_validation[close_date_invalid-overrides19-422-expected_close_date] PASSED [ 66%]
+tests/test_field_validation.py::test_create_field_validation[org_id_malformed-overrides20-422-org_id] PASSED [ 70%]
+tests/test_field_validation.py::test_create_field_validation[name_missing-overrides21-422-name] PASSED [ 73%]
+tests/test_field_validation.py::test_name_is_normalized_on_create PASSED [ 76%]
+tests/test_field_validation.py::test_full_width_name_is_nfkc_normalized PASSED [ 80%]
+tests/test_field_validation.py::test_patch_cannot_blank_name PASSED      [ 83%]
+tests/test_field_validation.py::test_patch_empty_body_is_422 PASSED      [ 86%]
+tests/test_field_validation.py::test_unknown_opportunity_is_404 PASSED   [ 90%]
+tests/test_field_validation.py::test_malformed_uuid_is_422 PASSED        [ 93%]
+tests/test_field_validation.py::test_unknown_to_stage_is_422 PASSED      [ 96%]
+tests/test_field_validation.py::test_amount_ceiling_can_be_configured_by_env PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 30 passed, 1 warning in 19.52s ========================

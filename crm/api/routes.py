@@ -69,7 +69,7 @@ def change_stage(
     payload: StageChangeRequest,
     session: Session = Depends(get_session),
 ) -> OpportunityRead:
-    """阶段推进唯一入口：合法流转 200，非法流转 409，缺必填项 422。"""
+    """阶段推进唯一入口：合法流转 200；拓扑/前置项不满足 409；准入字段缺失 422。"""
     return service.change_stage(session, opportunity_id, payload)
 
 

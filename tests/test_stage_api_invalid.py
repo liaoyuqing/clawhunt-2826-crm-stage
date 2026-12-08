@@ -30,8 +30,8 @@ INVALID_CASES = [
     ("negotiation", {"to_stage": "site_visit"}, 409, "CRM_STAGE_INVALID_TRANSITION", None),
     ("negotiation", {"to_stage": "discovery"}, 409, "CRM_STAGE_INVALID_TRANSITION", None),
     ("discovery", {"to_stage": "discovery"}, 409, "CRM_STAGE_INVALID_TRANSITION", None),
-    ("site_visit", {"to_stage": "discovery"}, 422, "CRM_STAGE_REQUIREMENT_MISSING", ["note"]),
-    ("proposal", {"to_stage": "site_visit"}, 422, "CRM_STAGE_REQUIREMENT_MISSING", ["note"]),
+    ("site_visit", {"to_stage": "discovery"}, 409, "CRM_STAGE_INVALID_TRANSITION", {"missing": ["note"]}),
+    ("proposal", {"to_stage": "site_visit"}, 409, "CRM_STAGE_INVALID_TRANSITION", {"missing": ["note"]}),
 ]
 
 
@@ -45,7 +45,9 @@ def test_invalid_paths_are_rejected(client, current, payload, status, code, deta
     body = response.json()
     assert body["code"] == code
     if details is not None:
-        assert body["details"] == details
+        for key, value in details.items():
+            assert body["details"][key] == value
+        assert body["details"]["allowed_actions"]
 
 
 def test_lost_reopen_after_90_days_is_409(client, db):
@@ -58,13 +60,15 @@ def test_lost_reopen_after_90_days_is_409(client, db):
     assert response.json()["code"] == "CRM_STAGE_INVALID_TRANSITION"
 
 
-def test_lost_reopen_without_note_is_422(client):
+def test_lost_reopen_without_note_is_409(client):
     opportunity = ready_opportunity(client)
     walk(client, opportunity, CHAINS["lost"])
 
     response = change_stage(client, opportunity["id"], "discovery")
-    assert response.status_code == 422
-    assert response.json()["details"] == ["note"]
+    assert response.status_code == 409
+    body = response.json()
+    assert body["code"] == "CRM_STAGE_INVALID_TRANSITION"
+    assert body["details"] == {"missing": ["note"], "allowed_actions": ["discovery"]}
 
 
 def test_invalid_transition_does_not_mutate_opportunity(client):

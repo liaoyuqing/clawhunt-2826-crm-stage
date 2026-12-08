@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_stage_api_legal.py::test_legal_paths[steps0-site_visit-25] PASSED [  7%]
+tests/test_stage_api_legal.py::test_legal_paths[steps1-proposal-50] PASSED [ 14%]
+tests/test_stage_api_legal.py::test_legal_paths[steps2-negotiation-75] PASSED [ 21%]
+tests/test_stage_api_legal.py::test_legal_paths[steps3-proposal-50] PASSED [ 28%]
+tests/test_stage_api_legal.py::test_legal_paths[steps4-negotiation-75] PASSED [ 35%]
+tests/test_stage_api_legal.py::test_legal_paths[steps5-negotiation-75] PASSED [ 42%]
+tests/test_stage_api_legal.py::test_legal_paths[steps6-proposal-50] PASSED [ 50%]
+tests/test_stage_api_legal.py::test_legal_paths[steps7-site_visit-25] PASSED [ 57%]
+tests/test_stage_api_legal.py::test_legal_paths[steps8-won-100] PASSED   [ 64%]
+tests/test_stage_api_legal.py::test_legal_paths[steps9-won-100] PASSED   [ 71%]
+tests/test_stage_api_legal.py::test_legal_paths[steps10-lost-0] PASSED   [ 78%]
+tests/test_stage_api_legal.py::test_legal_paths[steps11-discovery-10] PASSED [ 85%]
+tests/test_stage_api_legal.py::test_legal_paths_are_audited_with_note PASSED [ 92%]
+tests/test_stage_api_legal.py::test_skip_forward_writes_probability_and_single_history_row PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 14 passed, 1 warning in 42.43s ========================

@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_boundaries.py::test_reopen_just_inside_window_succeeds PASSED [ 16%]
+tests/test_boundaries.py::test_reopen_just_outside_window_is_409 PASSED  [ 33%]
+tests/test_boundaries.py::test_reopen_appends_history_and_can_close_again PASSED [ 50%]
+tests/test_boundaries.py::test_backward_note_whitespace_is_rejected PASSED [ 66%]
+tests/test_boundaries.py::test_lost_reason_whitespace_is_rejected PASSED [ 83%]
+tests/test_boundaries.py::test_stage_history_order_and_initial_row PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 16.28s ========================

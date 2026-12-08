@@ -1,18 +1,10 @@
-# 命令：pytest -q （TEST_DATABASE_URL 指向真实 PostgreSQL 16 的 crm_stage_test）
-# 测试会话重建 public schema → alembic upgrade head → 每个用例前 TRUNCATE
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+..................                                                       [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
-# 用例分布
-tests/test_transition_policy.py    55   状态机纯函数：合法/非法流转、准入、窗口边界
-tests/test_stage_api_legal.py      14   AC1 合法路径参数化（含跳级、退一级、won、lost、重开）
-tests/test_stage_api_invalid.py    17   AC1 非法路径参数化（退两级、won 回退、lost 超窗等）
-tests/test_stage_requirements.py   14   AC2 阶段准入缺项与 details 顺序
-tests/test_win_probability.py      19   AC3 默认赢率、覆盖、lost 归零与 closed_at
-tests/test_field_validation.py     30   字段边界、名称规范化、404/422
-tests/test_boundaries.py            6   90 天窗口边界、审计记录
-tests/test_migrations.py            4   迁移一致性、表/约束、数据库兜底
-
-# 输出
-........................................................................ [ 45%]
-........................................................................ [ 90%]
-...............                                                          [100%]
-159 passed, 1 warning in 217.47s (0:03:37)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+162 passed, 1 warning in 120.24s (0:02:00)

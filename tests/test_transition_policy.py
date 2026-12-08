@@ -11,6 +11,7 @@ from crm.errors import InvalidTransition, StageRequirementMissing, ValidationFai
 from crm.state.opportunity import (
     DEFAULT_WIN_PROBABILITY,
     LOST_REOPEN_WINDOW,
+    allowed_actions,
     plan_stage_change,
 )
 
@@ -144,6 +145,34 @@ def test_illegal_transitions_return_409(current, target, reason, label):
         plan(current, target, lost_reason=reason)
     assert error.value.status_code == 409
     assert error.value.code == "CRM_STAGE_INVALID_TRANSITION"
+    assert error.value.details["missing"] == []
+    assert error.value.details["allowed_actions"] == allowed_actions(
+        current, snapshot(), NOW
+    )
+
+
+def test_allowed_actions_matrix():
+    assert allowed_actions("discovery", snapshot(), NOW) == [
+        "site_visit", "proposal", "negotiation", "won", "lost",
+    ]
+    assert allowed_actions("negotiation", snapshot(), NOW) == ["won", "lost", "proposal"]
+    assert allowed_actions("won", snapshot(), NOW) == []
+
+
+def test_allowed_actions_for_lost_depends_on_reopen_window():
+    inside = snapshot(closed_at=NOW - timedelta(days=89))
+    outside = snapshot(closed_at=NOW - timedelta(days=91))
+    assert allowed_actions("lost", inside, NOW) == ["discovery"]
+    assert allowed_actions("lost", outside, NOW) == []
+
+
+def test_backward_with_note_details_shape():
+    with pytest.raises(InvalidTransition) as error:
+        plan("proposal", "site_visit", note=None)
+    assert error.value.details == {
+        "missing": ["note"],
+        "allowed_actions": ["negotiation", "won", "lost", "site_visit"],
+    }
 
 
 def test_lost_reopen_after_90_days_is_rejected():
@@ -160,24 +189,29 @@ def test_lost_reopen_at_exact_window_boundary_is_allowed():
 
 @pytest.mark.parametrize("note", [None, "", "   "])
 def test_backward_transition_requires_note(note):
-    with pytest.raises(StageRequirementMissing) as error:
+    with pytest.raises(InvalidTransition) as error:
         plan("negotiation", "proposal", note=note)
-    assert error.value.status_code == 422
-    assert error.value.details == ["note"]
+    assert error.value.status_code == 409
+    assert error.value.code == "CRM_STAGE_INVALID_TRANSITION"
+    assert error.value.details["missing"] == ["note"]
+    assert error.value.details["allowed_actions"] == ["won", "lost", "proposal"]
 
 
 @pytest.mark.parametrize("reason", [None, "", "  "])
 def test_lost_requires_lost_reason(reason):
-    with pytest.raises(StageRequirementMissing) as error:
+    with pytest.raises(InvalidTransition) as error:
         plan("proposal", "lost", lost_reason=reason)
-    assert error.value.details == ["lost_reason"]
+    assert error.value.status_code == 409
+    assert error.value.details["missing"] == ["lost_reason"]
+    assert error.value.details["allowed_actions"] == ["negotiation", "won", "lost", "site_visit"]
 
 
 def test_lost_reopen_requires_note():
     closed = NOW - timedelta(days=3)
-    with pytest.raises(StageRequirementMissing) as error:
+    with pytest.raises(InvalidTransition) as error:
         plan("lost", "discovery", opp=snapshot(closed_at=closed))
-    assert error.value.details == ["note"]
+    assert error.value.status_code == 409
+    assert error.value.details == {"missing": ["note"], "allowed_actions": ["discovery"]}
 
 
 def test_admission_missing_fields_are_cumulative_and_ordered():

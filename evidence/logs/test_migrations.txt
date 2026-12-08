@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/test_migrations.py::test_alembic_autogenerate_reports_no_diff PASSED [ 25%]
+tests/test_migrations.py::test_expected_tables_and_columns_exist PASSED  [ 50%]
+tests/test_migrations.py::test_database_rejects_unknown_stage PASSED     [ 75%]
+tests/test_migrations.py::test_database_rejects_probability_out_of_range PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 4 passed, 1 warning in 12.25s ========================

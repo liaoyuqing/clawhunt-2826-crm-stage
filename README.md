@@ -42,7 +42,9 @@ stateDiagram-v2
 1. 只能从 4 个开放阶段出发；向前可跳级（discovery 可直接到 negotiation），向后只能退一级，且 `note` 必填。
 2. 4 个开放阶段都可转 `won` 或 `lost`；`won` 是终态，不可回退、不可改判，也不接受重复 won。
 3. `lost` 关闭后 90 天内可重开为 `discovery`（`note` 必填）；超窗、缺少 `closed_at`、目标不是 discovery 都返回 409。
-4. 非法流转（跳退两级、同阶段、won 后任何流转、lost 后除重开外的流转）统一 409 `CRM_STAGE_INVALID_TRANSITION`。
+4. 非法流转（跳退两级、同阶段、won 后任何流转、lost 后除重开外的流转）统一 409 `CRM_STAGE_INVALID_TRANSITION`；
+   退一级 / lost 重开缺 `note`、转 lost 缺 `lost_reason` 同属流转前置条件不满足，也返回 409，
+   `details` 为 `{"missing": ["note"], "allowed_actions": [...]}`。
 
 ### 1.2 默认赢率
 
@@ -62,11 +64,13 @@ stateDiagram-v2
 | negotiation / won | `space_type` 非空 |
 | negotiation / won 且 space_type 为 hot_desk / fixed_desk | `seats_needed >= 1` |
 | negotiation / won 且 space_type 为 private_office / suite | `area_sqm > 0` |
-| 任意阶段转 lost | `lost_reason` 非空（去空白后） |
-| 退一级 / lost 重开 | `note` 非空（去空白后） |
-
-缺项返回 422 `CRM_STAGE_REQUIREMENT_MISSING`，`details` 按固定顺序列出全部缺失字段：
+准入字段缺项返回 422 `CRM_STAGE_REQUIREMENT_MISSING`，`details` 按固定顺序列出全部缺失字段：
 `expected_first_year_amount_fen` → `membership_tier` → `space_type` → `seats_needed` → `area_sqm`。
+
+流转前置项（不属于阶段准入）单独处理：转 lost 缺 `lost_reason`、退一级 / lost 重开缺 `note` 返回
+409 `CRM_STAGE_INVALID_TRANSITION`，`details` 形如
+`{"missing": ["note"], "allowed_actions": ["won", "lost", "proposal"]}`（negotiation 退一级示例），
+便于前端提示当前可选目标。
 
 ### 1.4 字段约束
 
@@ -110,8 +114,8 @@ stateDiagram-v2
 | code | HTTP | 场景 |
 | --- | --- | --- |
 | CRM_VALIDATION_ERROR | 422 | 字段格式 / 枚举 / 范围 / 未知阶段 / 空 PATCH |
-| CRM_STAGE_REQUIREMENT_MISSING | 422 | 必填项缺失（details 为字段名列表） |
-| CRM_STAGE_INVALID_TRANSITION | 409 | 非法流转、won 终态、lost 超窗、同阶段 |
+| CRM_STAGE_REQUIREMENT_MISSING | 422 | 目标阶段准入字段缺失（details 为字段名列表） |
+| CRM_STAGE_INVALID_TRANSITION | 409 | 非法流转、won 终态、lost 超窗、同阶段、缺 note / lost_reason（details 含 missing 与 allowed_actions） |
 | CRM_OPPORTUNITY_NOT_FOUND | 404 | 商机不存在或已软删除 |
 
 ### 2.1 关于 signed_at（与需求的差异说明）
@@ -172,6 +176,21 @@ pytest -q
 测试会话启动时会重建 `public` schema 并执行 `alembic upgrade head`，每个用例前 TRUNCATE 业务表，
 因此可重复执行、不依赖上一次的残留数据；`TEST_DATABASE_URL` 未设置时默认连本机 `crm_stage_test`。
 
+### 3.6 离线自检与 CI
+
+不连数据库也能验证核心判据（状态机、准入、字段边界）：
+
+```bash
+python scripts/offline_selfcheck.py
+```
+
+脚本只 import `crm/state/opportunity.py` 与 `crm/validation.py`，不读 `DATABASE_URL`，输出
+`OFFLINE SELFCHECK PASS` 并以 0 退出；任一边界被改坏则非 0 退出。
+
+`.github/workflows/ci.yml` 有两个 job：`offline`（无服务，跑上面的脚本）与
+`integration`（`postgres:16` + `redis:7`，先 `alembic upgrade head` 再 `pytest -q`）。
+离线自检与真实库 pytest 定位不同：前者保证纯规则可快速回归，后者证明迁移、行锁、审计与 HTTP 行为。
+
 ## 4. 关键实现位置
 
 | 文件 | 职责 |
@@ -186,7 +205,7 @@ pytest -q
 
 ## 5. 设计取舍
 
-1. **校验顺序**：先判拓扑（409），再判输入必填（note / lost_reason，422），最后判阶段准入（422），
+1. **校验顺序**：先判拓扑（409），再判流转前置项（note / lost_reason，409），最后判阶段准入（422），
    保证同一请求只返回一个最相关的错误码，且失败不产生任何写入。
 2. **审计独立成表**：`note` 只存审计表，商机主表不冗余；创建时写一条 `from_stage=NULL → discovery`。
 3. **时间**：全部使用带时区 UTC 存储；请求体 naive `signed_at` 按 UTC 解释；返回 ISO8601。

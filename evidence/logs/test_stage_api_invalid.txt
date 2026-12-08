@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[won-payload0-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [  5%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[won-payload1-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 11%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[won-payload2-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 17%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[won-payload3-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 23%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[lost-payload4-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 29%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[lost-payload5-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 35%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[lost-payload6-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 41%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[lost-payload7-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 47%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[proposal-payload8-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 52%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[negotiation-payload9-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 58%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[negotiation-payload10-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 64%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[discovery-payload11-409-CRM_STAGE_INVALID_TRANSITION-None] PASSED [ 70%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[site_visit-payload12-409-CRM_STAGE_INVALID_TRANSITION-details12] PASSED [ 76%]
+tests/test_stage_api_invalid.py::test_invalid_paths_are_rejected[proposal-payload13-409-CRM_STAGE_INVALID_TRANSITION-details13] PASSED [ 82%]
+tests/test_stage_api_invalid.py::test_lost_reopen_after_90_days_is_409 PASSED [ 88%]
+tests/test_stage_api_invalid.py::test_lost_reopen_without_note_is_409 PASSED [ 94%]
+tests/test_stage_api_invalid.py::test_invalid_transition_does_not_mutate_opportunity PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 17 passed, 1 warning in 38.24s ========================

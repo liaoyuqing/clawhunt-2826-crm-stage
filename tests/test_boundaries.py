@@ -60,8 +60,10 @@ def test_backward_note_whitespace_is_rejected(client):
     walk(client, opportunity, [{"to_stage": "proposal"}])
 
     response = change_stage(client, opportunity["id"], "site_visit", note="   ")
-    assert response.status_code == 422
-    assert response.json()["details"] == ["note"]
+    assert response.status_code == 409
+    body = response.json()
+    assert body["code"] == "CRM_STAGE_INVALID_TRANSITION"
+    assert body["details"]["missing"] == ["note"]
 
 
 def test_lost_reason_whitespace_is_rejected(client):
@@ -69,8 +71,10 @@ def test_lost_reason_whitespace_is_rejected(client):
     walk(client, opportunity, [{"to_stage": "negotiation"}])
 
     response = change_stage(client, opportunity["id"], "lost", lost_reason="   ")
-    assert response.status_code == 422
-    assert response.json()["details"] == ["lost_reason"]
+    assert response.status_code == 409
+    body = response.json()
+    assert body["code"] == "CRM_STAGE_INVALID_TRANSITION"
+    assert body["details"]["missing"] == ["lost_reason"]
 
 
 def test_stage_history_order_and_initial_row(client):

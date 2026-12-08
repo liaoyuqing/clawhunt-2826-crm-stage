@@ -115,6 +115,44 @@ def _validate_probability_override(win_probability: int | None) -> None:
         raise ValidationFailed("win_probability 必须在 0–100 之间", ["win_probability"])
 
 
+def allowed_actions(
+    current_stage: str,
+    opportunity: Mapping[str, Any],
+    now: datetime,
+) -> list[str]:
+    """当前阶段在拓扑上允许的目标阶段（不判断准入字段是否齐全）。"""
+    if current_stage == "won":
+        return []
+    if current_stage == "lost":
+        closed_at = opportunity.get("closed_at")
+        if closed_at is None or now - closed_at > LOST_REOPEN_WINDOW:
+            return []
+        return ["discovery"]
+    order = OPEN_STAGE_ORDER[current_stage]
+    actions = list(OPEN_STAGES[order + 1 :]) + ["won", "lost"]
+    if order > 0:
+        actions.append(OPEN_STAGES[order - 1])
+    return actions
+
+
+def _invalid(
+    message: str,
+    *,
+    current_stage: str,
+    opportunity: Mapping[str, Any],
+    now: datetime,
+    missing: list[str] | None = None,
+) -> InvalidTransition:
+    """构造 409 流转错误：details 同时给出缺失前置项与当前允许目标。"""
+    return InvalidTransition(
+        message,
+        {
+            "missing": list(missing or []),
+            "allowed_actions": allowed_actions(current_stage, opportunity, now),
+        },
+    )
+
+
 def _open_stage_probability(target_stage: str, override: int | None) -> int:
     return DEFAULT_WIN_PROBABILITY[target_stage] if override is None else override
 
@@ -134,7 +172,8 @@ def plan_stage_change(
 
     校验顺序（决定同一请求同时违反多条规则时返回哪个错误）：
     1) 流转拓扑（终态、同阶段、后退超过一级、lost 超期）→ 409；
-    2) 该次流转的输入必填（退出/重开 note、转 lost 的 lost_reason）→ 422；
+    2) 该次流转的输入必填（退出/重开 note、转 lost 的 lost_reason）→ 409，
+       details 为 {"missing": [...], "allowed_actions": [...]}；
     3) 目标阶段的准入字段 → 422，details 按固定顺序列出全部缺失字段。
     """
     if to_stage not in STAGES:
@@ -145,22 +184,53 @@ def plan_stage_change(
     _validate_probability_override(win_probability)
 
     if current_stage == to_stage:
-        raise InvalidTransition(f"商机已处于 {to_stage} 阶段，无需重复推进")
+        raise _invalid(
+            f"商机已处于 {to_stage} 阶段，无需重复推进",
+            current_stage=current_stage,
+            opportunity=opportunity,
+            now=now,
+        )
 
     if current_stage == "won":
-        raise InvalidTransition("won 为终态，不可回退或改判")
+        raise _invalid(
+            "won 为终态，不可回退或改判",
+            current_stage=current_stage,
+            opportunity=opportunity,
+            now=now,
+        )
 
     if current_stage == "lost":
         if to_stage != "discovery":
-            raise InvalidTransition("lost 只能重开为 discovery")
+            raise _invalid(
+                "lost 只能重开为 discovery",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+            )
         closed_at = opportunity.get("closed_at")
         if closed_at is None:
-            raise InvalidTransition("lost 商机缺少 closed_at，无法判断重开窗口")
+            raise _invalid(
+                "lost 商机缺少 closed_at，无法判断重开窗口",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+            )
         age = now - closed_at
         if age > LOST_REOPEN_WINDOW:
-            raise InvalidTransition("lost 关闭已超过 90 天，不能重开")
+            raise _invalid(
+                "lost 关闭已超过 90 天，不能重开",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+            )
         if not _has_text(note):
-            raise StageRequirementMissing("重开 lost 商机必须填写 note", ["note"])
+            raise _invalid(
+                "重开 lost 商机必须填写 note",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+                missing=["note"],
+            )
         return StageChangePlan(
             to_stage="discovery",
             win_probability=_open_stage_probability("discovery", win_probability),
@@ -173,7 +243,13 @@ def plan_stage_change(
     if to_stage == "lost":
         reason = lost_reason.strip() if isinstance(lost_reason, str) else None
         if not reason:
-            raise StageRequirementMissing("转为 lost 必须填写 lost_reason", ["lost_reason"])
+            raise _invalid(
+                "转为 lost 必须填写 lost_reason",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+                missing=["lost_reason"],
+            )
         return StageChangePlan(
             to_stage="lost",
             win_probability=0,
@@ -200,9 +276,20 @@ def plan_stage_change(
     delta = OPEN_STAGE_ORDER[to_stage] - OPEN_STAGE_ORDER[current_stage]
     if delta < 0:
         if delta != -1:
-            raise InvalidTransition("开放阶段只能后退一级，不能跨级回退")
+            raise _invalid(
+                "开放阶段只能后退一级，不能跨级回退",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+            )
         if not _has_text(note):
-            raise StageRequirementMissing("阶段后退必须填写 note", ["note"])
+            raise _invalid(
+                "阶段后退必须填写 note",
+                current_stage=current_stage,
+                opportunity=opportunity,
+                now=now,
+                missing=["note"],
+            )
 
     missing = missing_admission_fields(to_stage, opportunity)
     if missing:

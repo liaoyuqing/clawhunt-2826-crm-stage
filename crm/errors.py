@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import Any
 
 
 class CrmError(Exception):
@@ -11,10 +12,18 @@ class CrmError(Exception):
     status_code = 500
     code = "CRM_INTERNAL_ERROR"
 
-    def __init__(self, message: str, details: Sequence[str] | None = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        details: Sequence[str] | dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(message)
         self.message = message
-        self.details = list(details or [])
+        self.details: list[str] | dict[str, Any]
+        if isinstance(details, dict):
+            self.details = details
+        else:
+            self.details = list(details or [])
 
     def as_dict(self) -> dict[str, object]:
         return {"code": self.code, "message": self.message, "details": self.details}

@@ -1,0 +1,74 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 58 items
+
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[discovery-site_visit-None-25] PASSED [  1%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[discovery-proposal-None-50] PASSED [  3%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[discovery-negotiation-None-75] PASSED [  5%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[site_visit-proposal-None-50] PASSED [  6%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[site_visit-negotiation-None-75] PASSED [  8%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[proposal-negotiation-None-75] PASSED [ 10%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[negotiation-proposal-\u5ba2\u6237\u8981\u6c42\u56de\u9000\u8865\u5145\u65b9\u6848-50] PASSED [ 12%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[proposal-site_visit-\u5ba2\u6237\u6539\u671f\u590d\u52d8-25] PASSED [ 13%]
+tests/test_transition_policy.py::test_legal_open_transitions_and_default_probability[site_visit-discovery-\u5ba2\u6237\u6682\u7f13\u7acb\u9879-10] PASSED [ 15%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_lost[discovery] PASSED [ 17%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_lost[site_visit] PASSED [ 18%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_lost[proposal] PASSED [ 20%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_lost[negotiation] PASSED [ 22%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_won_and_signs_today[proposal] PASSED [ 24%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_won_and_signs_today[negotiation] PASSED [ 25%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_won_and_signs_today[discovery] PASSED [ 27%]
+tests/test_transition_policy.py::test_any_open_stage_can_be_marked_won_and_signs_today[site_visit] PASSED [ 29%]
+tests/test_transition_policy.py::test_won_keeps_existing_signed_at_when_present PASSED [ 31%]
+tests/test_transition_policy.py::test_lost_reopen_within_window_clears_close_fields PASSED [ 32%]
+tests/test_transition_policy.py::test_open_stage_probability_can_be_overridden PASSED [ 34%]
+tests/test_transition_policy.py::test_closed_stage_ignores_probability_override PASSED [ 36%]
+tests/test_transition_policy.py::test_probability_out_of_range_is_rejected[-1] PASSED [ 37%]
+tests/test_transition_policy.py::test_probability_out_of_range_is_rejected[101] PASSED [ 39%]
+tests/test_transition_policy.py::test_probability_out_of_range_is_rejected[1000] PASSED [ 41%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[proposal-discovery-None-\u56de\u9000\u8d85\u8fc7\u4e00\u7ea7] PASSED [ 43%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[negotiation-site_visit-None-\u56de\u9000\u8d85\u8fc7\u4e00\u7ea7] PASSED [ 44%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[negotiation-discovery-None-\u56de\u9000\u8d85\u8fc7\u4e24\u7ea7] PASSED [ 46%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[won-negotiation-None-won \u4e0d\u80fd\u56de\u9000] PASSED [ 48%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[won-discovery-None-won \u4e0d\u80fd\u56de\u9000] PASSED [ 50%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[won-lost-None-won \u4e0d\u80fd\u6539\u5224] PASSED [ 51%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[lost-proposal-None-lost \u53ea\u80fd\u91cd\u5f00\u4e3a discovery] PASSED [ 53%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[lost-negotiation-None-lost \u53ea\u80fd\u91cd\u5f00\u4e3a discovery] PASSED [ 55%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[lost-won-None-lost \u53ea\u80fd\u91cd\u5f00\u4e3a discovery] PASSED [ 56%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[discovery-discovery-None-\u540c\u9636\u6bb5] PASSED [ 58%]
+tests/test_transition_policy.py::test_illegal_transitions_return_409[negotiation-negotiation-None-\u540c\u9636\u6bb5] PASSED [ 60%]
+tests/test_transition_policy.py::test_allowed_actions_matrix PASSED      [ 62%]
+tests/test_transition_policy.py::test_allowed_actions_for_lost_depends_on_reopen_window PASSED [ 63%]
+tests/test_transition_policy.py::test_backward_with_note_details_shape PASSED [ 65%]
+tests/test_transition_policy.py::test_lost_reopen_after_90_days_is_rejected PASSED [ 67%]
+tests/test_transition_policy.py::test_lost_reopen_at_exact_window_boundary_is_allowed PASSED [ 68%]
+tests/test_transition_policy.py::test_backward_transition_requires_note[None] PASSED [ 70%]
+tests/test_transition_policy.py::test_backward_transition_requires_note[] PASSED [ 72%]
+tests/test_transition_policy.py::test_backward_transition_requires_note[   ] PASSED [ 74%]
+tests/test_transition_policy.py::test_lost_requires_lost_reason[None] PASSED [ 75%]
+tests/test_transition_policy.py::test_lost_requires_lost_reason[] PASSED [ 77%]
+tests/test_transition_policy.py::test_lost_requires_lost_reason[  ] PASSED [ 79%]
+tests/test_transition_policy.py::test_lost_reopen_requires_note PASSED   [ 81%]
+tests/test_transition_policy.py::test_admission_missing_fields_are_cumulative_and_ordered PASSED [ 82%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp0-expected0] PASSED [ 84%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp1-expected1] PASSED [ 86%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp2-expected2] PASSED [ 87%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp3-expected3] PASSED [ 89%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp4-expected4] PASSED [ 91%]
+tests/test_transition_policy.py::test_negotiation_admission_fields[opp5-expected5] PASSED [ 93%]
+tests/test_transition_policy.py::test_negotiation_admission_passes_when_fields_satisfied[opp0] PASSED [ 94%]
+tests/test_transition_policy.py::test_negotiation_admission_passes_when_fields_satisfied[opp1] PASSED [ 96%]
+tests/test_transition_policy.py::test_negotiation_admission_passes_when_fields_satisfied[opp2] PASSED [ 98%]
+tests/test_transition_policy.py::test_negotiation_admission_passes_when_fields_satisfied[opp3] PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 58 passed, 1 warning in 26.55s ========================

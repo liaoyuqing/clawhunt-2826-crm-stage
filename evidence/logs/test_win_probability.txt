@@ -1,0 +1,35 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_win_probability.py::test_ac3_negotiation_is_75_then_lost_is_0_with_closed_at PASSED [  5%]
+tests/test_win_probability.py::test_ac3_won_is_100_with_closed_at_and_signed_at PASSED [ 10%]
+tests/test_win_probability.py::test_default_probability_per_stage[discovery-10-steps0] PASSED [ 15%]
+tests/test_win_probability.py::test_default_probability_per_stage[site_visit-25-steps1] PASSED [ 21%]
+tests/test_win_probability.py::test_default_probability_per_stage[proposal-50-steps2] PASSED [ 26%]
+tests/test_win_probability.py::test_default_probability_per_stage[negotiation-75-steps3] PASSED [ 31%]
+tests/test_win_probability.py::test_default_probability_per_stage[won-100-steps4] PASSED [ 36%]
+tests/test_win_probability.py::test_default_probability_per_stage[lost-0-steps5] PASSED [ 42%]
+tests/test_win_probability.py::test_open_stage_probability_override_is_accepted[0] PASSED [ 47%]
+tests/test_win_probability.py::test_open_stage_probability_override_is_accepted[1] PASSED [ 52%]
+tests/test_win_probability.py::test_open_stage_probability_override_is_accepted[42] PASSED [ 57%]
+tests/test_win_probability.py::test_open_stage_probability_override_is_accepted[99] PASSED [ 63%]
+tests/test_win_probability.py::test_open_stage_probability_override_is_accepted[100] PASSED [ 68%]
+tests/test_win_probability.py::test_probability_override_out_of_range_is_422[-1] PASSED [ 73%]
+tests/test_win_probability.py::test_probability_override_out_of_range_is_422[101] PASSED [ 78%]
+tests/test_win_probability.py::test_probability_override_out_of_range_is_422[1000] PASSED [ 84%]
+tests/test_win_probability.py::test_probability_override_is_ignored_when_closing_as_lost PASSED [ 89%]
+tests/test_win_probability.py::test_probability_override_is_ignored_when_closing_as_won PASSED [ 94%]
+tests/test_win_probability.py::test_stage_changed_at_moves_forward_on_each_transition PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  .\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 19 passed, 1 warning in 28.25s ========================

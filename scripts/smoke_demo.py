@@ -76,8 +76,11 @@ def main() -> int:
         blocked = client.post(
             f"{prefix}/{opportunity_id}/stage", json={"to_stage": "lost"}
         )
-        check(blocked, 422, "lost 缺少 lost_reason 被拒绝")
-        assert blocked.json()["details"] == ["lost_reason"]
+        check(blocked, 409, "lost 缺少 lost_reason 被拒绝")
+        assert blocked.json()["details"] == {
+            "missing": ["lost_reason"],
+            "allowed_actions": ["won", "lost", "proposal"],
+        }
 
         lost = check(
             client.post(f"{prefix}/{opportunity_id}/stage",
